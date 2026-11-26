@@ -121,6 +121,4 @@ S. Mohsen, "Recognition of human activity using GRU deep learning algorithm," *M
 
 D. Anguita, A. Ghio, L. Oneto, X. Parra, J. L. Reyes-Ortiz, "A Public Domain Dataset for Human Activity Recognition Using Smartphones," ESANN, 2013.
 
-## Team
 
-_Add team members and roles here._
