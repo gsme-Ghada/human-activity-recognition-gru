@@ -1,0 +1,6 @@
+model,seed,fold,accuracy,macro_f1,best_epoch,epochs_run,train_time_s,best_model_path,activation
+gru_relu,42,1,0.9332460732984293,0.9350845833601173,40,50,129.03,/kaggle/working/har_gru_results/gru_relu_seed42_fold1_best.keras,relu
+gru_relu,42,2,0.8269646719538573,0.8345604827918284,2,50,133.17,/kaggle/working/har_gru_results/gru_relu_seed42_fold2_best.keras,relu
+gru_relu,42,3,0.9216166564605022,0.9264293284222419,11,50,129.54,/kaggle/working/har_gru_results/gru_relu_seed42_fold3_best.keras,relu
+gru_relu,42,4,0.9022503516174403,0.9007273210670794,1,50,133.79,/kaggle/working/har_gru_results/gru_relu_seed42_fold4_best.keras,relu
+gru_relu,42,5,0.9746743849493488,0.9756965873592832,19,50,133.54,/kaggle/working/har_gru_results/gru_relu_seed42_fold5_best.keras,relu

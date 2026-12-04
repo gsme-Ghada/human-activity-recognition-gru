@@ -1,0 +1,6 @@
+model,seed,fold,accuracy,macro_f1,best_epoch,epochs_run,train_time_s,best_model_path
+cnn_gru,42,1,0.9424083769633508,0.9456678944054294,30,50,58.56,/kaggle/working/har_gru_results/cnn_gru_seed42_fold1_best.keras
+cnn_gru,42,2,0.8666186012977649,0.8726627836780448,2,50,64.29,/kaggle/working/har_gru_results/cnn_gru_seed42_fold2_best.keras
+cnn_gru,42,3,0.9314145744029394,0.9364849917448069,9,50,63.64,/kaggle/working/har_gru_results/cnn_gru_seed42_fold3_best.keras
+cnn_gru,42,4,0.9008438818565401,0.901593835205058,3,50,64.0,/kaggle/working/har_gru_results/cnn_gru_seed42_fold4_best.keras
+cnn_gru,42,5,0.9826338639652678,0.9842508755287321,28,50,64.83,/kaggle/working/har_gru_results/cnn_gru_seed42_fold5_best.keras
