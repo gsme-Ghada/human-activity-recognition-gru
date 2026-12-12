@@ -1,0 +1,11 @@
+{
+  "winner": "multiscale_bigru_attention_pool",
+  "shortlist": [
+    "attention_smoothing",
+    "multiscale_bigru_attention_pool",
+    "old_relu",
+    "gru_attention"
+  ],
+  "selection_metric": "mean validation accuracy; macro F1 tie-break",
+  "epochs": 50
+}

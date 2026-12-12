@@ -1,0 +1,21 @@
+{
+  "model": "simple_gru",
+  "seed": 42,
+  "epochs": 50,
+  "parameters": 4326,
+  "train_time_s": 70.93892512500315,
+  "test_loss": 0.6008829474449158,
+  "accuracy": 0.8968442483881914,
+  "macro_precision": 0.9033577612367617,
+  "macro_recall": 0.8975291014000067,
+  "macro_f1": 0.8981714872630716,
+  "macro_roc_auc": 0.9866400669390359,
+  "micro_average_precision": 0.9507598903387721,
+  "f1_Walking": 0.9176688251618872,
+  "f1_Upstairs": 0.8977395048439182,
+  "f1_Downstairs": 0.95,
+  "f1_Sitting": 0.8229571984435797,
+  "f1_Standing": 0.8273809523809523,
+  "f1_Laying": 0.9732824427480916,
+  "model_path": "/Users/Level 4/Deep/human-activity-recognition-gru/Results/simple_baseline/baseline_seed42_final.keras"
+}

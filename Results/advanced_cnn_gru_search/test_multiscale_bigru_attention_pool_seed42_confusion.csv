@@ -1,0 +1,7 @@
+,Walking,Upstairs,Downstairs,Sitting,Standing,Laying
+Walking,471,0,25,0,0,0
+Upstairs,5,448,17,1,0,0
+Downstairs,4,2,414,0,0,0
+Sitting,1,2,0,408,57,23
+Standing,1,1,0,17,513,0
+Laying,0,0,0,0,0,537

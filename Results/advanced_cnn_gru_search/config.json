@@ -1,0 +1,97 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "experiments": [
+    "old_relu",
+    "gru_attention",
+    "attention_augmentation",
+    "attention_smoothing",
+    "attention_class_weights",
+    "gru_avgmax",
+    "attention_multiscale",
+    "multiscale_attention_pool",
+    "attention_cosine",
+    "attention_lr_5e4",
+    "attention_batch32",
+    "attention_dropout15",
+    "multiscale_bigru_attention_pool",
+    "combined_regularized"
+  ],
+  "configs": {
+    "old_relu": {},
+    "gru_attention": {
+      "attention": true
+    },
+    "attention_augmentation": {
+      "attention": true,
+      "augment": true
+    },
+    "attention_smoothing": {
+      "attention": true,
+      "smoothing": 0.05
+    },
+    "attention_class_weights": {
+      "attention": true,
+      "weights": true
+    },
+    "gru_avgmax": {
+      "pool": true
+    },
+    "attention_multiscale": {
+      "attention": true,
+      "multiscale": true
+    },
+    "multiscale_attention_pool": {
+      "attention": true,
+      "multiscale": true,
+      "pool": true
+    },
+    "attention_cosine": {
+      "attention": true,
+      "cosine": true
+    },
+    "attention_lr_5e4": {
+      "attention": true,
+      "lr": 0.0005
+    },
+    "attention_batch32": {
+      "attention": true,
+      "batch": 32
+    },
+    "attention_dropout15": {
+      "attention": true,
+      "dropout": 0.15
+    },
+    "multiscale_bigru_attention_pool": {
+      "attention": true,
+      "multiscale": true,
+      "pool": true,
+      "bidirectional": true,
+      "activation": "tanh"
+    },
+    "combined_regularized": {
+      "attention": true,
+      "multiscale": true,
+      "pool": true,
+      "augment": true,
+      "smoothing": 0.05,
+      "weights": true,
+      "cosine": true
+    }
+  },
+  "epochs": 50,
+  "batch_size": 64,
+  "lr": 0.001,
+  "top_k": 2,
+  "n_folds": 5,
+  "data_dir": "/kaggle/input/datasets/hmastulib/har-processed/processed",
+  "controls": [
+    "old_relu",
+    "gru_attention"
+  ],
+  "run_official_test": true,
+  "tensorflow": "2.21.0"
+}
