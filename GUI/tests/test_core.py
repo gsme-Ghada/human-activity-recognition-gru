@@ -25,6 +25,6 @@ class CoreTest(unittest.TestCase):
         with self.assertRaises(ValueError):raw_to_signals(np.zeros((400,7)))
     def test_registry(self):
         p=self.root/'Results'/'advanced_cnn_gru_search';p.mkdir(parents=True);(p/'selection.json').write_text(json.dumps({'winner':'multiscale_bigru_attention_pool'}));(p/'final_multiscale_bigru_attention_pool_seed42.keras').touch();(p/'final_old_relu_seed42.keras').touch();(p/'final_test_metrics.csv').write_text('model,seed,accuracy,macro_precision,macro_recall,macro_f1\nmultiscale_bigru_attention_pool,42,0.94,0.95,0.94,0.94\nmultiscale_bigru_attention_pool,43,0.96,0.97,0.96,0.96\n')
-        models={m['id']:m for m in Registry(self.root).status()};self.assertTrue(models['improved']['available']);self.assertFalse(models['baseline']['available']);self.assertAlmostEqual(models['improved']['metrics']['accuracy'],.95)
+        models={m['id']:m for m in Registry(self.root).status()};self.assertEqual(list(models),['baseline','original','improved']);self.assertTrue(models['improved']['available']);self.assertFalse(models['baseline']['available']);self.assertAlmostEqual(models['improved']['metrics']['accuracy'],.95); (p/'selection.json').unlink(); self.assertTrue(Registry(self.root).status()[2]['available'])
 
 if __name__=='__main__':unittest.main()

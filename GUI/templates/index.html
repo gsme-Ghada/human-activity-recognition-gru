@@ -1,13 +1,258 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071318"><title>MotionAI — Human Activity Recognition</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css',v='2') }}"></head>
-<body><aside class="sidebar"><a class="brand" href="#overview"><span class="logo"><svg viewBox="0 0 48 48"><path d="M5 26h9l5-13 8 22 6-17 4 8h6"/></svg></span><span>motion<span class="accent">ai.</span><small>INTELLIGENT MOTION LAB</small></span></a><div class="nav-label">WORKSPACE</div><nav><button data-page="overview" class="active"><span>◫</span> Overview</button><button data-page="capture"><span>⌁</span> Upload recording</button><button data-page="results"><span>◎</span> Analysis</button><button data-page="models"><span>▤</span> Model lab</button><button data-page="history"><span>◷</span> Session history</button></nav><div class="sidebar-end"><div class="status-box"><i id="connection-dot" class="dot"></i><div><b id="connection">Checking files</b><small id="connection-sub">Local inference</small></div></div><p>DEEP LEARNING PROJECT<br>UCI HAR · 6 ACTIVITY CLASSES</p></div></aside>
-<main><header class="top"><div><span class="eyebrow">RESEARCH / HUMAN ACTIVITY RECOGNITION</span><div id="breadcrumb">Overview</div></div><div class="top-right"><span class="pill"><i class="dot"></i> Local workspace</span><button class="icon-btn" id="refresh" title="Refresh model registry" aria-label="Refresh model registry">↻</button></div></header>
-<section id="overview" class="page active"><div class="hero"><div class="hero-copy"><span class="eyebrow accent">SENSOR INTELLIGENCE / 01</span><h1>Movement,<br><em>decoded.</em></h1><p>Turn your own smartphone motion signals into human activity predictions. Explore the sequence, compare trained networks and see the patterns behind every decision.</p><button class="primary" data-go="capture">Upload sensor CSV <span>↗</span></button><button class="secondary" data-go="models">Explore models</button></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 350"><defs><linearGradient id="glow" x1="0" x2="1"><stop stop-color="#1cb8a4" stop-opacity=".12"/><stop offset="1" stop-color="#9af7e4" stop-opacity=".9"/></linearGradient><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#5ce0d0" opacity=".3"/></pattern></defs><circle cx="210" cy="175" r="150" fill="url(#dots)"/><g stroke="#398579" stroke-width=".8" fill="none"><circle cx="210" cy="175" r="150"/><circle cx="210" cy="175" r="119" stroke-dasharray="3 8"/><circle cx="210" cy="175" r="87"/><path d="M20 175h380M210 12v326" opacity=".4"/></g><g fill="none" stroke="url(#glow)" stroke-width="1.4" opacity=".6"><path d="M0 230 Q50 230 72 198 T145 208 T220 198 T300 212 T420 188"/><path d="M0 242 Q50 242 72 210 T145 220 T220 210 T300 224 T420 200"/><path d="M0 254 Q50 254 72 222 T145 232 T220 222 T300 236 T420 212"/></g><g stroke="#a1f8e8" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="229" cy="84" r="19" stroke-width="3"/><path d="M224 107l-19 62 38 26m-38-26-33 48-38 43m71-91 18 45 45 49m-44-156-45 33-33-11m78-22 29 43 35-15" stroke-width="6"/><g fill="#c8fff0" stroke="#0b332e" stroke-width="2"><circle cx="224" cy="107" r="6"/><circle cx="205" cy="169" r="7"/><circle cx="172" cy="217" r="6"/><circle cx="223" cy="214" r="6"/><circle cx="179" cy="140" r="5"/><circle cx="253" cy="150" r="5"/><circle cx="134" cy="260" r="5"/><circle cx="268" cy="263" r="5"/></g></g><rect x="245" y="28" width="137" height="40" rx="9" fill="#092b2a" stroke="#3c9d90"/><text x="258" y="43" fill="#8cd0c6" font-size="9" letter-spacing="2">INERTIAL INPUT</text><text x="258" y="57" fill="#ecfff9" font-size="12">128 × 9 · 50 Hz</text><rect x="22" y="277" width="135" height="42" rx="9" fill="#092b2a" stroke="#3c9d90"/><text x="35" y="293" fill="#8cd0c6" font-size="9" letter-spacing="2">SIGNAL FLOW</text><path d="M35 306h15l4-7 6 13 5-11 6 5h70" fill="none" stroke="#85eadd" stroke-width="1.5"/></svg><small>ILLUSTRATION · NOT A LIVE PREDICTION</small></div></div>
-<div class="kpis"><article><small>SELECTED MODEL · SAVED TEST MEAN</small><strong id="hero-accuracy">—</strong><span id="hero-architecture">Awaiting saved artifacts</span></article><article><small>INPUT WINDOW</small><strong>2.56<span>s</span></strong><span>128 readings at 50 Hz</span></article><article><small>INERTIAL CHANNELS</small><strong>09</strong><span>Acceleration · gyroscope</span></article><article><small>ACTIVITY CLASSES</small><strong>06</strong><span>Everyday movements</span></article></div>
-<div class="section-heading"><div><span class="eyebrow accent">THE RECOGNITION SPACE</span><h2>Six activities. One signal.</h2></div><span class="muted">UCI HAR label taxonomy</span></div><div class="activities" id="activity-grid"></div>
-<div class="panel info"><div class="badge-icon">i</div><div><h3>Research prototype</h3><p>Real-world phone recordings can differ from the training dataset. Keep your device at the waist, record one activity at a time, and treat confidence as a model score — not a guarantee of correctness.</p></div></div></section>
-<section id="capture" class="page"><div class="page-title"><span class="eyebrow accent">02 / YOUR DATA</span><h1>Upload recording<span class="accent">.</span></h1><p>Upload one converted phyphox CSV. All available trained models analyze the same windows automatically.</p></div><div class="capture-grid"><article class="panel"><div class="panel-label"><span class="tag">01 / FILE INPUT</span><span class="pill">CSV</span></div><h2>Upload a recording</h2><p class="muted">Use a synchronized accelerometer + gyroscope recording, or your own already filtered nine-channel data.</p><label class="field">Input format<select id="mode"><option value="raw">Raw phone sensors (7 columns)</option><option value="filtered">Filtered UCI-compatible signals (9 columns)</option><option value="scaled">Already standardized signals (9 columns)</option></select></label><div class="units" id="units"><label class="field">Acceleration units<select id="acc-unit"><option value="m/s2">m/s²</option><option value="g">g</option></select></label><label class="field">Gyroscope units<select id="gyro-unit"><option value="rad/s">rad/s (e.g. phyphox)</option><option value="deg/s">degrees/s</option></select></label></div><label class="drop" id="drop"><input type="file" id="file" accept=".csv,text/csv"><span class="upload-icon">↑</span><b id="file-name">Choose or drop a CSV</b><small>Maximum 12 MB · numeric sensor readings</small></label><a class="text-link" id="template-link" href="/api/template/raw">↓ Download column template</a><div class="hint" id="format-hint">Required: time_s, acc_x/y/z, gyro_x/y/z. Acceleration must include gravity. At least 5 seconds and 40 Hz; 50 Hz recommended.</div><label class="field">Actual activity (optional)<select id="actual"><option value="">Unknown / do not score</option><option>Walking</option><option>Upstairs</option><option>Downstairs</option><option>Sitting</option><option>Standing</option><option>Laying</option></select></label><p class="muted small">Only select the real activity if the entire recording contains that activity. Used for evaluation, never as model input.</p><button class="primary wide" id="analyze-file">Analyze with all models ↗</button></article><article class="panel"><div class="panel-label"><span class="tag">02 / INFERENCE ENGINE</span><span class="pill" id="available-count">Checking models</span></div><h2>All models, one recording</h2><p class="muted">No model selection needed. Available models run automatically; missing models are reported.</p><div id="model-choices" class="auto-model-list"></div><div class="hint">The first analysis also evaluates the saved weights on the local UCI test set when available. Later uploads reuse those scores.</div><div class="hint">Export the phyphox recording, convert it with phyphox_to_motionai.py, then upload the resulting CSV. No browser sensor permission is needed.</div></article></div><div id="capture-error" class="error" hidden role="alert"></div></section>
-<section id="results" class="page"><div class="page-title"><span class="eyebrow accent">03 / MODEL OUTPUT</span><h1>Activity analysis<span class="accent">.</span></h1><p>Actual predictions from your recording, with per-window activity and probability scores.</p></div><div class="panel empty" id="no-result"><div class="empty-icon">◎</div><h2>No recording analyzed yet</h2><p>Upload a file to compare all models.</p><button class="primary" data-go="capture">Upload a CSV ↗</button></div><div id="result-content" hidden><div class="panel result-hero comparison-hero"><div><span class="tag" id="result-source">RECORDING</span><h2>All-model comparison</h2><p id="result-summary" class="muted"></p><div class="result-stats" id="result-stats"></div></div></div><div id="result-warning" class="hint warning"></div><div id="result-cards" class="comparison-cards"></div><article class="panel"><h2>Model comparison</h2><p class="muted small">UCI test accuracy measures labeled dataset performance. Mean score describes this recording. Window match compares predictions with your optional actual activity.</p><div class="table-scroll"><table><thead><tr><th>Model</th><th>UCI test accuracy</th><th>Prediction</th><th>Mean score</th><th>Window match</th><th>Accuracy source</th></tr></thead><tbody id="compare-body"></tbody></table></div></article><article class="panel"><h2>UCI test accuracy</h2><div id="result-accuracy-bars"></div><p class="muted small">Accuracy is not the same as confidence on a new phone recording.</p></article><article class="panel"><h2>Activity probability comparison</h2><div class="table-scroll"><table><thead><tr><th>Model</th><th>Walking</th><th>Upstairs</th><th>Downstairs</th><th>Sitting</th><th>Standing</th><th>Laying</th></tr></thead><tbody id="all-probs"></tbody></table></div></article><article class="panel"><label class="field">Detailed probabilities and timeline<select id="detail-model"></select></label></article><div class="analysis-grid"><article class="panel"><h2>Activity probabilities</h2><p class="muted small">Mean probability across recording windows</p><div id="probabilities"></div></article><article class="panel"><h2>Sensor waveforms</h2><div class="panel-label"><label class="field">Signal group<select id="signal-group"><option value="0">Body acceleration</option><option value="3">Body gyroscope</option><option value="6">Total acceleration</option></select></label></div><canvas id="waveform" width="640" height="260" aria-label="Sensor waveform chart"></canvas><div class="legend"><span>● X</span><span>● Y</span><span>● Z</span></div></article></div><article class="panel"><div class="panel-label"><h2>Activity timeline</h2><button id="export-analysis" class="secondary">↓ Export CSV</button></div><p class="muted small">Overlapping 2.56-second windows (1.28-second stride). Window counts are not exact activity durations.</p><div id="timeline" class="timeline"></div><div class="table-scroll timeline-table"><table><thead><tr><th>Start</th><th>End</th><th>Activity</th><th>Score</th></tr></thead><tbody id="timeline-body"></tbody></table></div></article></div></section>
-<section id="models" class="page"><div class="page-title"><span class="eyebrow accent">04 / EXPERIMENTS</span><h1>Model lab<span class="accent">.</span></h1><p>Performance read from your local training artifacts, not fabricated demo values.</p></div><div class="panel"><div class="panel-label"><h2>Model registry</h2><span id="scaler-status" class="pill">Scaler unknown</span></div><div id="model-list" class="model-list"></div></div><div class="panel"><h2>Official test comparison</h2><p class="muted small">Mean of saved test rows where available; single-run results are labeled separately. These are dataset scores, not live recording accuracy.</p><div id="metric-bars"></div><div class="table-scroll"><table><thead><tr><th>Model</th><th>Runs</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody id="metric-body"></tbody></table></div></div><article class="panel"><h2>Saved evaluation figures</h2><p class="muted small">Seed 42 figures, when available in the local results folder.</p><label class="field">Choose model<select id="plot-model"></select></label><div class="analysis-grid"><div><h3>Training curves</h3><img id="curves-img" class="saved-plot" alt="Saved training curves" hidden><p class="hint" id="curves-missing">No saved curves available.</p></div><div><h3>Confusion matrix</h3><img id="confusion-img" class="saved-plot" alt="Saved confusion matrix" hidden><p class="hint" id="confusion-missing">No saved confusion matrix available.</p></div></div></article><div class="panel info"><div class="badge-icon">↗</div><div><h3>Validation-selected model</h3><p>The registry reads selection.json and loads seed 42 consistently. It does not pick the best seed using test scores.</p></div></div></section>
-<section id="history" class="page"><div class="page-title"><span class="eyebrow accent">05 / SESSION RECORD</span><h1>Session history<span class="accent">.</span></h1><p>Review the predictions made in this browser session. No raw recording is saved to the server.</p></div><article class="panel"><div class="panel-label"><h2>Recent analyses</h2><div class="actions"><button id="export-history" class="secondary">↓ CSV</button><button id="clear-history" class="secondary">Clear</button></div></div><div class="table-scroll"><table><thead><tr><th>Time</th><th>Model</th><th>Activity</th><th>Mean score</th><th>Windows</th></tr></thead><tbody id="history-body"></tbody></table></div></article></section>
-<footer><span>MotionAI / HAR Research Workspace</span><span>Flask · TensorFlow · UCI HAR</span></footer></main><div id="busy" class="busy" hidden><div class="spinner"></div><b>Analyzing motion…</b><span>Running all models and checking UCI test accuracy</span></div><script src="{{ url_for('static',filename='app.js',v='2') }}" defer></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#1d1b1a"/>
+<title>MotionAI — Human Activity Recognition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="{{ url_for('static',filename='style.css',v='5') }}" rel="stylesheet"/>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff7a1a"/></marker>
+    <marker id="ah2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4501a"/></marker>
+  </defs>
+</svg>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+  <a class="brand" href="#capture" aria-label="MotionAI home">
+    <span class="brand-icon"><svg viewBox="0 0 48 48"><circle cx="31" cy="8" r="4.2"/><path d="M18 44l6-11 6 4v9M24 33l3-11 7 5 6-2M27 22l-8-2-6 6"/><path class="speed" d="M4 18h9M2 24h8M6 30h6"/></svg></span>
+    <span class="brand-name">Motion<b>AI</b></span>
+    <svg class="brand-pulse" viewBox="0 0 120 14"><path d="M0 7h46l5-6 6 12 5-9 3 3h55"/></svg>
+  </a>
+
+  <nav aria-label="Main">
+    <button class="active" data-page="capture"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg>Upload Recording</button>
+    <button data-page="results"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>Results</button>
+    <button data-page="models"><svg viewBox="0 0 24 24"><path d="M12 3L2 8l10 5 10-5-10-5zM2 16l10 5 10-5M2 12l10 5 10-5"/></svg>Model Details</button>
+    <button data-page="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>About</button>
+  </nav>
+
+  <div class="side-status">
+    <div class="status-box">
+      <i class="dot" id="connection-dot"></i>
+      <div><b id="connection">Checking models</b><small id="connection-sub">Local inference</small></div>
+      <button aria-label="Refresh model registry" class="icon-btn" id="refresh" title="Refresh model registry">↻</button>
+    </div>
+    <ul class="side-models" id="side-models"></ul>
+  </div>
+
+  <svg class="side-wave" viewBox="0 0 300 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 C 80 60, 160 180, 300 90 L300 220 L0 220Z" fill="#ff7a1a" opacity=".18"/>
+    <path d="M0 160 C 90 100, 170 210, 300 130 L300 220 L0 220Z" fill="#ff7a1a" opacity=".35"/>
+    <path d="M0 195 C 100 150, 180 230, 300 175 L300 220 L0 220Z" fill="#ff7a1a" opacity=".7"/>
+  </svg>
+</aside>
+
+<main>
+<svg class="bg-wave" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M600 0 V240 C 470 260, 420 120, 300 90 C 200 65, 150 20, 140 0Z" fill="#ffb36b" opacity=".18"/>
+  <path d="M600 0 V150 C 520 170, 470 70, 380 40 C 330 22, 310 8, 305 0Z" fill="#ff8a2a" opacity=".22"/>
+</svg>
+
+<!-- ================= 01 · UPLOAD ================= -->
+<section class="page active" id="capture">
+  <div class="capture-layout">
+    <div class="capture-left">
+      <h1>Understand movement<span class="accent">.</span></h1>
+      <div class="hero-pill"><svg viewBox="0 0 48 48"><circle cx="31" cy="8" r="4.2"/><path d="M18 44l6-11 6 4v9M24 33l3-11 7 5 6-2M27 22l-8-2-6 6"/></svg>Human Activity Recognition</div>
+      <p class="lead">Upload a smartphone sensor recording and compare three deep learning models for activity recognition.</p>
+
+      <label class="drop" id="drop">
+        <input accept=".csv,text/csv" id="file" type="file"/>
+        <span class="upload-icon"><svg viewBox="0 0 24 24"><path d="M16 16l-4-4-4 4M12 12v9"/><path d="M20.4 18.4A5 5 0 0018 9h-1.3A8 8 0 103 16.3"/></svg></span>
+        <b id="file-name">Upload recording</b>
+        <small id="file-meta">Drag and drop a CSV file here, or click to browse</small>
+        <span class="csv-chip"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>CSV · max 12 MB</span>
+      </label>
+
+      <label class="field inline"><span>Actual activity <span class="opt">(optional)</span></span>
+        <select id="actual">
+          <option value="">Select activity…</option>
+          <option>Walking</option><option>Upstairs</option><option>Downstairs</option>
+          <option>Sitting</option><option>Standing</option><option>Laying</option>
+        </select>
+      </label>
+
+      <details class="advanced-settings">
+        <summary>Advanced input settings</summary>
+        <div class="advanced-body">
+          <label class="field">Input format
+            <select id="mode">
+              <option value="raw">Raw phone sensors (7 columns)</option>
+              <option value="filtered">Filtered UCI-compatible signals (9 columns)</option>
+              <option value="scaled">Already standardized signals (9 columns)</option>
+            </select>
+          </label>
+          <div class="units" id="units">
+            <label class="field">Acceleration units<select id="acc-unit"><option value="m/s2">m/s²</option><option value="g">g</option></select></label>
+            <label class="field">Gyroscope units<select id="gyro-unit"><option value="rad/s">rad/s (e.g. phyphox)</option><option value="deg/s">degrees/s</option></select></label>
+          </div>
+          <a class="text-link" href="/api/template/raw" id="template-link">↓ Download column template</a>
+          <div class="hint" id="format-hint">Required: time_s, acc_x/y/z, gyro_x/y/z. Acceleration must include gravity. At least 5 seconds and 40 Hz; 50 Hz recommended.</div>
+          <p class="muted small">Only select the actual activity if the whole recording contains that activity. It is used for evaluation, never as model input.</p>
+        </div>
+      </details>
+
+      <button class="primary wide" id="analyze-file"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Analyze Recording</button>
+      <div class="error" hidden id="capture-error" role="alert"></div>
+    </div>
+
+    <div class="stage" aria-label="Person wearing a phone horizontally at the waist with sensor axes">
+      <div class="stage-rings"></div>
+      <div class="person">
+        <img src="{{ url_for('static',filename='person.webp') }}" alt="Person with a smartphone strapped horizontally at the waist, back of the phone facing out"/>
+        <svg class="axes" viewBox="0 0 492 1446" aria-hidden="true">
+          <circle class="ping" cx="250" cy="623" r="60"/>
+          <circle class="ping d" cx="250" cy="623" r="60"/>
+          <line class="halo" x1="250" y1="590" x2="250" y2="330"/>
+          <line class="ax" x1="250" y1="590" x2="250" y2="330" marker-end="url(#ah)"/>
+          <line class="halo" x1="330" y1="623" x2="520" y2="623"/>
+          <line class="ax" x1="330" y1="623" x2="520" y2="623" marker-end="url(#ah)"/>
+          <line class="ax z" x1="215" y1="650" x2="80" y2="790" marker-end="url(#ah2)"/>
+          <circle class="origin" cx="250" cy="623" r="9"/>
+          <text x="270" y="345">+X</text>
+          <text x="535" y="640">+Y</text>
+          <text x="20" y="850">+Z</text>
+        </svg>
+      </div>
+      <div class="sensor-chip s-acc"><span class="chip-ic"><svg viewBox="0 0 24 24"><path d="M12 12V3M12 12l-8 5M12 12l8 5M9 6l3-3 3 3M4 14v3h3M20 14v3h-3"/></svg></span><div><b>Accelerometer</b><small>a<sub>x</sub>, a<sub>y</sub>, a<sub>z</sub></small></div></div>
+      <div class="sensor-chip s-gyr"><span class="chip-ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="4" ry="9"/><circle cx="12" cy="12" r="1.5"/></svg></span><div><b>Gyroscope</b><small>g<sub>x</sub>, g<sub>y</sub>, g<sub>z</sub></small></div></div>
+      <div class="zoom"><div class="zoom-img" style="background-image:url('{{ url_for('static',filename='person.webp') }}')"></div><span>Landscape · back facing out</span></div>
+      <p class="stage-note">Suggested placement at the waist. Axis directions can differ between phone models.</p>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat lead-ic"><svg viewBox="0 0 48 24"><path d="M0 12h12l4-9 6 18 5-12 3 3h18"/></svg></div>
+    <div class="stat"><svg viewBox="0 0 24 24"><path d="M12 3L2 8l10 5 10-5-10-5zM2 16l10 5 10-5M2 12l10 5 10-5"/></svg><div><b>3 Deep Learning Models</b><small>Simple Baseline · Original GRU · Improved CNN-GRU</small></div></div>
+    <div class="stat"><svg viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg><div><b>50 Hz</b><small>Target sampling rate</small></div></div>
+    <div class="stat"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg><div><b>128 × 9</b><small>Input window</small></div></div>
+    <div class="stat"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M8 22l4-8 4 8M7 11h10"/></svg><div><b>6 Activities</b><small>Walking · Upstairs · Downstairs · Sitting · Standing · Laying</small></div></div>
+  </div>
+</section>
+
+<!-- ================= 02 · RESULTS ================= -->
+<section class="page" id="results">
+  <div class="page-title"><span class="eyebrow accent">02 · Comparison</span><h1>Results<span class="accent">.</span></h1><p>Predictions from the same phone recording, side by side with benchmark accuracy.</p></div>
+
+  <div class="panel empty" id="no-result">
+    <div class="empty-art"><svg viewBox="0 0 100 100"><circle cx="50" cy="16" r="8"/><path d="M50 25v32M50 31l-11 17M50 31l11 17M50 57l-8 31M50 57l8 31"/><rect x="52" y="50" width="7" height="10" rx="1.5"/></svg></div>
+    <h2>No recording analyzed yet</h2>
+    <p>Upload a CSV to compare the three models.</p>
+    <button class="primary" data-go="capture">Upload a recording →</button>
+  </div>
+
+  <div hidden id="result-content">
+    <!-- Summary -->
+    <article class="summary-card">
+      <div class="summary-copy">
+        <span class="tag" id="result-source">RECORDING</span>
+        <span class="eyebrow">Detected activity</span>
+        <h2 id="sum-activity">—</h2>
+        <div class="summary-meta">
+          <div><small>Best model for this recording</small><b id="sum-model">—</b><span class="muted small" id="sum-basis"></span></div>
+          <div><small>Model agreement</small><b id="sum-agree">—</b></div>
+        </div>
+        <p class="muted small" id="result-summary"></p>
+        <div class="result-stats" id="result-stats"></div>
+      </div>
+      <div class="summary-visual">
+        <div class="ring" id="sum-ring"><div><strong id="sum-conf">—</strong><small>confidence</small></div></div>
+        <span class="figure big" id="sum-figure"></span>
+      </div>
+    </article>
+
+    <div class="hint warning" id="result-warning"></div>
+
+    <div class="section-heading"><div><span class="eyebrow">Per model</span><h2>Model results</h2></div></div>
+    <div class="comparison-cards" id="result-cards"></div>
+
+    <article class="panel">
+      <div class="panel-label"><div><span class="eyebrow">Side by side</span><h2>Comparison</h2></div>
+        <div class="chart-legend"><span><i class="s1"></i>UCI accuracy</span><span><i class="s2"></i>Recording score</span><span id="legend-match"><i class="s3"></i>Window match</span></div>
+      </div>
+      <div class="compare-chart" id="compare-chart"></div>
+      <details class="inline-details">
+        <summary>View as table</summary>
+        <div class="table-scroll"><table><thead><tr><th>Model</th><th>UCI test accuracy</th><th>Prediction</th><th>Mean score</th><th>Window match</th><th>Accuracy source</th></tr></thead><tbody id="compare-body"></tbody></table></div>
+      </details>
+      <p class="muted small">UCI accuracy is measured on the labeled dataset. It is not the same as confidence on a new phone recording.</p>
+    </article>
+
+    <article class="panel timeline-card">
+      <div class="panel-label"><div><span class="eyebrow">Window predictions</span><h2>Activity timeline</h2></div>
+        <label class="field compact">Model<select id="detail-model"></select></label>
+      </div>
+      <div class="timeline" id="timeline"></div>
+      <div class="timeline-axis"><span>0 s</span><span id="timeline-end"></span></div>
+      <div class="timeline-legend" id="timeline-legend"></div>
+      <details class="inline-details">
+        <summary>Show window-by-window table</summary>
+        <p class="muted small">Overlapping 2.56-second windows (1.28-second stride). Window counts are not exact activity durations.</p>
+        <div class="table-scroll timeline-table"><table><thead><tr><th>Start</th><th>End</th><th>Activity</th><th>Score</th></tr></thead><tbody id="timeline-body"></tbody></table></div>
+      </details>
+    </article>
+
+    <details class="technical-details" id="technical-details">
+      <summary>Detailed probabilities &amp; sensor signals</summary>
+      <article class="panel">
+        <h2>Activity probability comparison</h2>
+        <div class="table-scroll"><table><thead><tr><th>Model</th><th>Walking</th><th>Upstairs</th><th>Downstairs</th><th>Sitting</th><th>Standing</th><th>Laying</th></tr></thead><tbody id="all-probs"></tbody></table></div>
+      </article>
+      <div class="analysis-grid">
+        <article class="panel"><h2>Activity probabilities</h2><p class="muted small">Mean probability across windows, for the model selected in the timeline.</p><div id="probabilities"></div></article>
+        <article class="panel">
+          <div class="panel-label"><h2>Sensor waveforms</h2>
+            <label class="field compact"><select id="signal-group" aria-label="Signal group"><option value="0">Body acceleration</option><option value="3">Body gyroscope</option><option value="6">Total acceleration</option></select></label>
+          </div>
+          <canvas aria-label="Sensor waveform chart" height="260" id="waveform" width="640"></canvas>
+          <div class="legend"><span>● X</span><span>● Y</span><span>● Z</span></div>
+        </article>
+      </div>
+    </details>
+
+    <div class="actions result-actions"><button class="secondary" id="export-analysis">↓ Export comparison CSV</button><button class="ghost" data-go="capture">Analyze another recording</button></div>
+  </div>
+</section>
+
+<!-- ================= 03 · MODELS ================= -->
+<section class="page" id="models">
+  <div class="page-title"><span class="eyebrow accent">03 · Model details</span><h1>Model details<span class="accent">.</span></h1><p>Architecture, saved training metrics and evaluation figures for the three final models.</p></div>
+  <div class="panel"><div class="panel-label"><h2>Model registry</h2><span class="pill" id="scaler-status">Scaler unknown</span></div><div class="model-list" id="model-list"></div></div>
+  <div class="panel"><h2>Saved test summary</h2><p class="muted small">Mean of saved test rows where available. These are dataset scores, not live recording accuracy.</p><div id="metric-bars"></div>
+    <details class="inline-details"><summary>View as table</summary><div class="table-scroll"><table><thead><tr><th>Model</th><th>Runs</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody id="metric-body"></tbody></table></div></details>
+  </div>
+  <article class="panel">
+    <div class="panel-label"><div><h2>Saved evaluation figures</h2><p class="muted small">Seed 42 figures, when available in the local results folder.</p></div><label class="field compact">Model<select id="plot-model"></select></label></div>
+    <div class="analysis-grid">
+      <div class="plot-box"><h3>Training curves</h3><img alt="Saved training curves" class="saved-plot" hidden id="curves-img"/><p class="hint" id="curves-missing">No saved curves available.</p></div>
+      <div class="plot-box"><h3>Confusion matrix</h3><img alt="Saved confusion matrix" class="saved-plot" hidden id="confusion-img"/><p class="hint" id="confusion-missing">No saved confusion matrix available.</p></div>
+    </div>
+  </article>
+  <div class="panel info"><div class="badge-icon">↗</div><div><h3>Improved CNN-GRU</h3><p>Final multi-scale CNN + BiGRU + attention + pooling architecture, seed 42. Intermediate experiments stay on disk but are not part of this comparison.</p></div></div>
+</section>
+
+<!-- ================= 04 · ABOUT ================= -->
+<section class="page" id="about">
+  <div class="page-title"><span class="eyebrow accent">04 · About</span><h1>About the project<span class="accent">.</span></h1><p>MotionAI recognises human activities from smartphone accelerometer and gyroscope signals using deep learning, trained on the UCI HAR dataset.</p></div>
+  <div class="pipeline">
+    <div class="pipe"><span class="pipe-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="17" cy="12" r="1.5"/></svg></span><b>Phone at the waist</b><small>Accelerometer + gyroscope recorded with phyphox</small></div>
+    <div class="pipe"><span class="pipe-ic"><svg viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg></span><b>Signal windows</b><small>2.56 s windows · 128 samples × 9 channels</small></div>
+    <div class="pipe"><span class="pipe-ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><b>Deep learning</b><small>Three models compared on the same recording</small></div>
+    <div class="pipe"><span class="pipe-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M8 22l4-8 4 8M7 11h10"/></svg></span><b>Activity</b><small>One of six daily activities</small></div>
+  </div>
+  <article class="panel"><h2>Six activity classes</h2><div class="activity-strip" id="about-activities"></div></article>
+  <article class="panel info"><div class="badge-icon">i</div><div><h3>UCI HAR dataset</h3><p>30 volunteers wore a smartphone at the waist while performing six activities. Signals were sampled at 50 Hz and split into overlapping 2.56-second windows.</p></div></article>
+</section>
+</main>
+
+<div class="busy" hidden id="busy"><div class="spinner"></div><b>Analyzing motion…</b><span>Running the three final models on your recording</span></div>
+<script defer src="{{ url_for('static',filename='app.js',v='5') }}"></script>
+</body>
+</html>

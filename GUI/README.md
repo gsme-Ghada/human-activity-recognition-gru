@@ -29,7 +29,7 @@ human-activity-recognition-gru/
   .venv_gui/
 ```
 
-The registry searches Results recursively, including nested archive directories. It prioritizes policy/advanced results and the validation winner named in `selection.json`, with seed 42 fixed. If multiple result archives exist, keep the intended one in Results and archive the others outside it. It never loads fold checkpoints. Baseline and original GRU are optional; missing files appear disabled. The registry uses built-in Keras layers; `compile=False` avoids optimizer loading. Model files should be trusted exports from your own project.
+The registry searches Results recursively for exactly three final models: Simple Baseline, Original Paper GRU and Improved CNN-GRU (`multiscale_bigru_attention_pool`, seed 42). Intermediate models stay on disk. It prefers matching selection metadata and falls back to the exact winner filename. If multiple result archives exist, keep the intended one in Results and archive the others outside it. It never loads fold checkpoints. Baseline and original GRU are optional; missing files appear disabled. The registry uses built-in Keras layers; `compile=False` avoids optimizer loading. Model files should be trusted exports from your own project.
 
 From the project root, reuse the already working GUI environment:
 
@@ -61,7 +61,7 @@ body_acc_x,body_acc_y,body_acc_z,body_gyro_x,body_gyro_y,body_gyro_z,total_acc_x
 
 ### Comparison
 
-All available trained models run automatically for every upload. The first successful upload evaluates the exact weights on the local standardized `processed/X_test.npy` and `y_test.npy`, when available. Scores are cached in memory until the server restarts; if evaluation fails, saved seed-specific metrics are labeled as such, or shown as unavailable. An optional actual activity label is used only to compute the fraction of windows classified correctly, never as input to the network. Only use that option for single-activity recordings. No direct browser recording is provided.
+The three final models run automatically for every upload. The first successful upload evaluates the exact weights on the local standardized `processed/X_test.npy` and `y_test.npy`, when available. Scores are cached in memory until the server restarts; if evaluation fails, saved seed-specific metrics are labeled as such, or shown as unavailable. An optional actual activity label is used only to compute the fraction of windows classified correctly, never as input to the network. Only use that option for single-activity recordings. No direct browser recording is provided.
 
 ## 3. Inference details and limitations
 
@@ -71,12 +71,12 @@ All available trained models run automatically for every upload. The first succe
 - Display mean probability over windows, window-level predictions, signal plots and exportable timeline. Window overlap means counts are not exact activity durations.
 - Different device axes, orientation, sampling rate and sensor conventions can change predictions. General real-phone accuracy has not been established; benchmark test metrics must not be represented as real-user accuracy. Confidence is not calibrated certainty. Six closed-set labels only; out-of-domain motion may be assigned an incorrect known class. Do not use for medical/safety decisions.
 
-Sources: [UCI HAR dataset](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones), [MDN DeviceMotion](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent), [phyphox](https://phyphox.org/). Project integration follows the provided preprocessing, original GRU, baseline and advanced CNN-GRU notebooks.
+Sources: [UCI HAR dataset](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones), [phyphox](https://phyphox.org/). Project integration follows the provided preprocessing, original GRU, baseline and advanced CNN-GRU notebooks.
 
 ## 4. Demo checklist
 
-1. Open Model lab, ensure selected model and full scaler are found; refresh after copying files.
-2. Use a synchronized CSV from a real user. All available models are included.
+1. Open Model details, ensure selected model and full scaler are found; refresh after copying files.
+2. Use a synchronized CSV from a real user. Only the three main models are included.
 3. Analyze, inspect probabilities and sensor curves, then export the timeline.
 4. Repeat with sitting/standing and walking. Record the actual activity separately to assess correctness. Never claim the benchmark accuracy for this demonstration without evaluation.
 

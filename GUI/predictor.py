@@ -5,7 +5,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-LABELS={'baseline':'Simple GRU','original':'Original GRU','old_relu':'CNN-GRU','gru_attention':'CNN-GRU + Attention','improved':'Selected improved model'}
+LABELS={'baseline':'Simple Baseline','original':'Original Paper GRU','improved':'Improved CNN-GRU'}
+WINNER='multiscale_bigru_attention_pool'
 
 class Registry:
     def __init__(self,root):
@@ -18,7 +19,7 @@ class Registry:
         for p in sorted(self.results.rglob('selection.json')):
             try:
                 info=json.loads(p.read_text()); winner=info['winner']
-                if not isinstance(winner,str) or not winner.replace('_','').replace('-','').isalnum(): continue
+                if winner != WINNER: continue
                 m=p.parent/f'final_{winner}_seed42.keras'
                 if m.is_file(): selections.append((p,m,winner))
             except (OSError,ValueError,KeyError,TypeError): continue
@@ -28,15 +29,10 @@ class Registry:
         def find(*names):
             hits=[p for p in files if p.name in names]
             return max(hits,key=rank) if hits else None
-        def control(name):
-            target=choice[0].parent/f'final_{name}_seed42.keras' if choice else None
-            return target if target and target.is_file() else find(f'final_{name}_seed42.keras')
         entries={
             'baseline':(find('baseline_seed42_final.keras'),'simple_gru'),
             'original':(find('gru_final.keras','GRU_ReLU_final_all_development.keras'),'GRU_ReLU'),
-            'old_relu':(control('old_relu') or find('cnn_gru_final_all_development.keras'),'old_relu'),
-            'gru_attention':(control('gru_attention'),'gru_attention'),
-            'improved':(choice[1],choice[2]) if choice else (None,None),
+            'improved':(choice[1] if choice else find(f'final_{WINNER}_seed42.keras'),WINNER),
         }
         return entries
 
